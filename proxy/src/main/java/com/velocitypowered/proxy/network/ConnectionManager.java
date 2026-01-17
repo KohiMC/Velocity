@@ -117,7 +117,7 @@ public final class ConnectionManager {
     }
 
     final int binds = server.getConfiguration().isEnableReusePort()
-        ? ((MultithreadEventExecutorGroup) this.workerGroup).executorCount() : 1;
+        ? Integer.getInteger("velocity.bind-count", ((MultithreadEventExecutorGroup) this.workerGroup).executorCount()) : 1;
 
     for (int bind = 0; bind < binds; bind++) {
       // Wait for each bind to open. If we encounter any errors, don't try to bind again.
